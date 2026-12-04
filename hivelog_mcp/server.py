@@ -25,6 +25,11 @@ MAX_SYRUP = 1e5    # litres or US gallons
 MAX_MITES = 100000
 MAX_BEES = 100000
 READ_ONLY = ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hint=True, open_world_hint=False)
+
+
+def _ro(title: str) -> ToolAnnotations:
+    """READ_ONLY with the tool's title: directories (Claude's) read annotations.title."""
+    return READ_ONLY.model_copy(update={"title": title})
 LABEL_FIRST = "From the product label. Your own pack and local rules come first."
 
 server = MCPServer(
@@ -79,7 +84,7 @@ class SyrupResult(BaseModel):
     more: AppLinks
 
 
-@server.tool(title="Sugar syrup and fondant for feeding bees", annotations=READ_ONLY)
+@server.tool(title="Sugar syrup and fondant for feeding bees", annotations=_ro("Sugar syrup and fondant for feeding bees"))
 def mix_sugar_syrup_for_bees(
     ratio: Literal["1:1", "3:2", "2:1", "fondant"] = Field(
         "2:1", description="Sugar to water by weight: 1:1 spring, 2:1 autumn/winter stores, fondant 4:1"),
@@ -173,7 +178,7 @@ class MiteResult(BaseModel):
     more: AppLinks
 
 
-@server.tool(title="Varroa mite count: mites per 100 bees against the threshold", annotations=READ_ONLY)
+@server.tool(title="Varroa mite count: mites per 100 bees against the threshold", annotations=_ro("Varroa mite count: mites per 100 bees against the threshold"))
 def check_varroa_mite_count(
     mites: int = Field(ge=0, le=MAX_MITES, description="Mites counted"),
     sample: int = Field(300, ge=1, le=MAX_BEES,
@@ -249,7 +254,7 @@ class ForecastResult(BaseModel):
     more: AppLinks
 
 
-@server.tool(title="When will varroa mites reach the treatment threshold?", annotations=READ_ONLY)
+@server.tool(title="When will varroa mites reach the treatment threshold?", annotations=_ro("When will varroa mites reach the treatment threshold?"))
 def forecast_varroa_threshold_date(
     earlier_date: date = Field(description="Day of the earlier wash or roll (YYYY-MM-DD)"),
     earlier_mites: int = Field(ge=0, le=MAX_MITES),
@@ -339,7 +344,7 @@ class TreatmentPlan(BaseModel):
 REMOVE_WORD = {"apiguard": "Remove trays", "apilife_var": "Remove tablets", "formic_pro": "Remove pads"}
 
 
-@server.tool(title="Varroa treatment schedule and honey super rule", annotations=READ_ONLY)
+@server.tool(title="Varroa treatment schedule and honey super rule", annotations=_ro("Varroa treatment schedule and honey super rule"))
 def plan_varroa_treatment(
     product: Literal["apivar", "apitraz", "formic_pro", "apiguard", "apilife_var", "hopguard", "polyvar_yellow",
                      "oxalic_trickle", "oxalic_vapour", "oxybee", "varromed", "varroxsan"],
