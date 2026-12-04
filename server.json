@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.andronaft/hivelog-mcp",
+  "title": "HiveLog: beekeeping feeding and varroa calculator",
+  "description": "Beekeeping math: sugar syrup and fondant, varroa mite thresholds and forecast, treatment calendar.",
+  "version": "0.1.0",
+  "websiteUrl": "https://zhukovskyi.space/apps/hivelog/",
+  "repository": {
+    "url": "https://github.com/andronaft/hivelog-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.zhukovskyi.space/hivelog/mcp"
+    }
+  ]
+}
